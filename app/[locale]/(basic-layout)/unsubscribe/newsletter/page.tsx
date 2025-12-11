@@ -18,7 +18,7 @@ async function validateToken(token: string, locale: string) {
   }
 }
 
-export default async function Page(props: { searchParams: SearchParams }) {
+export default async function Page(props: { searchParams: Promise<SearchParams> }) {
   const t = await getTranslations("Footer.Newsletter");
   const currentLocale = await getLocale();
 
